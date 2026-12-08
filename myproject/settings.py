@@ -13,14 +13,26 @@ IS_RENDER = os.environ.get('RENDER') is not None
 SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-local-development-only')
 DEBUG = os.environ.get('DEBUG', 'False' if IS_RENDER else 'True').lower() == 'true'
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+
+ALLOWED_HOSTS = [
+    'localhost',
+    '127.0.0.1',
+    'oalds.adityarajsingh.org',
+    'oalds-aditya.onrender.com',
+]
+
 RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
 if RENDER_EXTERNAL_HOSTNAME:
     ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
-CSRF_TRUSTED_ORIGINS = []
+CSRF_TRUSTED_ORIGINS = [
+    'https://oalds.adityarajsingh.org',
+    'https://oalds-aditya.onrender.com',
+]
+
 if RENDER_EXTERNAL_HOSTNAME:
     CSRF_TRUSTED_ORIGINS.append(f'https://{RENDER_EXTERNAL_HOSTNAME}')
+
 
 # Application definition
 INSTALLED_APPS = [
